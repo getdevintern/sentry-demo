@@ -10,3 +10,7 @@ test("no code", () => {
 test("known code, any case", () => {
   expect(orderTotal(items, "welcome10")).toBe(9000);
 });
+
+test("unknown code gives no discount", () => {
+  expect(orderTotal(items, "BOGUS")).toBe(10000);
+});
