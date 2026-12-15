@@ -1,0 +1,12 @@
+{
+  "name": "sentry-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "checkout": "bun src/checkout.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@sentry/bun": "^10.0.0"
+  }
+}
