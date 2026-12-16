@@ -10,3 +10,7 @@ test("no code", () => {
 test("known code, any case", () => {
   expect(orderTotal(items, "welcome10")).toBe(9000);
 });
+
+test("unknown code charges the full subtotal", () => {
+  expect(orderTotal(items, "BLACKFRIDAY")).toBe(10000);
+});
