@@ -15,5 +15,6 @@ export function orderTotal(items: LineItem[], discountCode?: string): number {
 /** Subtotal after the discount the code grants. */
 function applyDiscount(subtotal: number, code: string): number {
   const discount = findDiscount(code);
-  return Math.round(subtotal * (1 - discount!.percent / 100));
+  if (!discount) return subtotal;
+  return Math.round(subtotal * (1 - discount.percent / 100));
 }
