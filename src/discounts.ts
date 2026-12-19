@@ -16,7 +16,11 @@ export function isExpired(discount: Discount, now: Date): boolean {
 }
 
 /** Look up a discount code. Codes are case-insensitive. Expired codes resolve to undefined. */
-export function findDiscount(code: string, now: Date = new Date()): Discount | undefined {
-  const discount = DISCOUNTS.find((d) => d.code === code.toUpperCase());
+export function findDiscount(
+  code: string,
+  now: Date = new Date(),
+  discounts: Discount[] = DISCOUNTS,
+): Discount | undefined {
+  const discount = discounts.find((d) => d.code === code.toUpperCase());
   return discount && !isExpired(discount, now) ? discount : undefined;
 }
